@@ -1,0 +1,15 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Frontend
+ui/node_modules/
+ui/dist/
+
+# Editor
+.DS_Store
+*.swp
+.idea/
+.vscode/

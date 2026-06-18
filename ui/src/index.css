@@ -1,0 +1,104 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Light mode (default) ────────────────────────────────────────────────── */
+:root {
+  --color-bg:       246 248 250;
+  --color-surface:  255 255 255;
+  --color-surface2: 240 242 245;
+  --color-border:   208 215 222;
+  --color-primary:  9   105 218;
+  --color-success:  26  127 55;
+  --color-error:    209 36  47;
+  --color-warning:  154 103 0;
+  --color-text:     31  35  40;
+  --color-muted:    99  108 118;
+  --color-faint:    130 138 148;
+}
+
+/* ── Dark mode ───────────────────────────────────────────────────────────── */
+.dark {
+  --color-bg:       13  17  23;
+  --color-surface:  22  27  34;
+  --color-surface2: 33  38  45;
+  --color-border:   48  54  61;
+  --color-primary:  88  166 255;
+  --color-success:  63  185 80;
+  --color-error:    248 81  73;
+  --color-warning:  210 153 34;
+  --color-text:     201 209 217;
+  --color-muted:    139 148 158;
+  --color-faint:    72  79  88;
+}
+
+/* ── Base ────────────────────────────────────────────────────────────────── */
+* { box-sizing: border-box; }
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: rgb(var(--color-bg));
+  color: rgb(var(--color-text));
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 13px;
+}
+
+/* ── Scrollbar ───────────────────────────────────────────────────────────── */
+::-webkit-scrollbar        { width: 6px; height: 6px; }
+::-webkit-scrollbar-track  { background: rgb(var(--color-bg)); }
+::-webkit-scrollbar-thumb  { background: rgb(var(--color-border)); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgb(var(--color-muted)); }
+
+/* ── Native form controls ────────────────────────────────────────────────── */
+
+/* Ensure selects and inputs inherit theme colors in all browsers */
+input, select, textarea {
+  color: rgb(var(--color-text));
+  background-color: rgb(var(--color-surface2));
+}
+
+/* Remove default browser outline and replace with themed focus ring */
+input:focus, select:focus, textarea:focus {
+  outline: none;
+}
+
+/* Checkbox and radio accent color */
+input[type="checkbox"], input[type="radio"] {
+  accent-color: rgb(var(--color-primary));
+}
+
+/* ── CodeMirror ──────────────────────────────────────────────────────────── */
+.cm-editor {
+  height: 100%;
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 13px !important;
+  background: rgb(var(--color-surface)) !important;
+}
+.cm-scroller { overflow: auto; }
+
+/* Light mode: ensure CodeMirror gutters and backgrounds match theme */
+:root .cm-editor .cm-gutters {
+  background: rgb(var(--color-surface2));
+  border-right: 1px solid rgb(var(--color-border));
+  color: rgb(var(--color-faint));
+}
+:root .cm-editor .cm-activeLineGutter,
+:root .cm-editor .cm-activeLine {
+  background: rgb(var(--color-surface2));
+}
+:root .cm-editor .cm-selectionBackground,
+:root .cm-editor .cm-focused .cm-selectionBackground {
+  background: rgb(var(--color-primary) / 0.15) !important;
+}
+:root .cm-editor .cm-cursor {
+  border-left-color: rgb(var(--color-text));
+}
+
+/* Dark mode: oneDark handles its own styling, just ensure background matches */
+.dark .cm-editor {
+  background: rgb(var(--color-surface)) !important;
+}
